@@ -1,6 +1,6 @@
 # IconTree
 
-> Animated Lottie icon library with a searchable web UI, live hover previews, one-click JSON copy, and a simple REST API.
+> Animated Lottie icon library with a searchable web UI, live hover previews, one-click JSON copy, and a simple REST API
 
 IconTree is a static-first icon browser built with [Astro](https://astro.build) and deployed to Cloudflare. It ships **900+ animated Lottie icons** you can search, preview, and copy — or fetch programmatically via the API.
 
