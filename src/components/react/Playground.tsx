@@ -29,6 +29,21 @@ function search(query: string): string[] {
   return (ids as string[]).filter((id) => terms.some((t) => id.toLowerCase().includes(t)));
 }
 
+const INK = { light: '#1d1b16', dark: '#f0ece3' };
+
+/** Current site theme; updates when the toggle flips data-theme. */
+function useTheme(): 'light' | 'dark' {
+  const read = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  useEffect(() => {
+    setTheme(read());
+    const mo = new MutationObserver(() => setTheme(read()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+  return theme;
+}
+
 function useCopy() {
   const [done, setDone] = useState<string | null>(null);
   return [done, (key: string, text: string) => {
@@ -39,7 +54,7 @@ function useCopy() {
 }
 
 function Tile({ id, selected, size, color, mode, onPick }: {
-  id: string; selected: boolean; size: number; color: string | null; mode: Mode; onPick: () => void;
+  id: string; selected: boolean; size: number; color: string; mode: Mode; onPick: () => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [visible, setVisible] = useState(false);
@@ -53,7 +68,7 @@ function Tile({ id, selected, size, color, mode, onPick }: {
   return (
     <button ref={ref} type="button" className={`gtile${selected ? ' sel' : ''}`} onClick={onPick} title={id}>
       <span className="gicon" style={{ width: size, height: size }}>
-        <Icon id={id as IconId} size={size} color={color ?? 'currentColor'} mode={effective} className="ti" />
+        <Icon id={id as IconId} size={size} color={color} mode={effective} className="ti" />
       </span>
       <span className="gname">{id}</span>
     </button>
@@ -69,6 +84,8 @@ export default function Playground() {
   const [selected, setSelected] = useState('heart');
   const [lang, setLang] = useState<Lang>('react');
   const [copied, copy] = useCopy();
+  const theme = useTheme();
+  const ink = color ?? INK[theme];
   const sentinel = useRef<HTMLDivElement>(null);
 
   const results = useMemo(() => search(query), [query]);
@@ -104,14 +121,14 @@ export default function Playground() {
         </div>
         <div className="grid">
           {results.slice(0, shown).map((id) => (
-            <Tile key={id} id={id} size={size} color={color} mode={mode} selected={selected === id} onPick={() => setSelected(id)} />
+            <Tile key={id + theme} id={id} size={size} color={ink} mode={mode} selected={selected === id} onPick={() => setSelected(id)} />
           ))}
         </div>
         {results.length === 0 && <p className="empty">No icons match “{query}”.</p>}
         <div ref={sentinel} className="more" />
       </div>
       <aside className="pg-side">
-        <div className="side-preview"><Icon key={selected + (color ?? '')} id={selected as IconId} size={150} color={color ?? 'currentColor'} mode="loop" className="ti" /></div>
+        <div className="side-preview"><Icon key={selected + ink} id={selected as IconId} size={150} color={ink} mode="loop" className="ti" /></div>
         <div className="side-id"><code>{selected}</code>
           <button className="copy" type="button" onClick={() => copy('id', selected)}>{copied === 'id' ? 'Copied' : 'Copy ID'}</button></div>
         <div className="tabs" role="tablist">
