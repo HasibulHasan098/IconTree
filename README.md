@@ -14,3 +14,7 @@ npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
 npm run icons    # refresh src/data/icons.json from the installed icon-tree-animate
 ```
+
+## Claude skill
+
+`skills/icontree/` is the source of the IconTree skill that the site offers as a download (`public/skill/icontree.skill`). After editing it, repackage with the skill-creator `package_skill` script and replace the file in `public/skill/`.

@@ -1,0 +1,30 @@
+---
+---
+<section class="section alt" id="skill">
+  <div class="wrap">
+    <div class="head">
+      <h2>Use IconTree with Claude</h2>
+      <p>The IconTree skill gives Claude the exact props for React, Kotlin and Flutter, an offline search of all 946 icon IDs, and fixes for the known pitfalls, so it writes working icon code the first time.</p>
+    </div>
+    <div class="skill">
+      <div>
+        <h3>What the skill does</h3>
+        <ul>
+          <li>Detects your platform and uses the right package, imports and props.</li>
+          <li>Looks up real icon IDs instead of guessing, because an unknown ID renders nothing.</li>
+          <li>Knows the fixes for server rendering errors, icons that stay small, and icons stuck in the wrong theme color.</li>
+        </ul>
+        <a class="btn btn-primary btn-lg" href="/skill/icontree.skill" download>Get skill</a>
+        <p class="fine">icontree.skill, 10 KB</p>
+      </div>
+      <div>
+        <h3>Install it</h3>
+        <p><b>Claude.ai:</b> open Settings, Capabilities, Skills, choose Upload skill, and select the downloaded file.</p>
+        <p><b>Claude Code:</b> unpack it into your skills folder.</p>
+        <div class="cmd"><code id="skill-cmd">unzip icontree.skill -d ~/.claude/skills</code>
+          <button class="copy" type="button" data-copy-target="skill-cmd" aria-label="Copy command">Copy</button></div>
+        <p>Then ask for an animated icon, for example "add a heart icon that plays on click".</p>
+      </div>
+    </div>
+  </div>
+</section>
