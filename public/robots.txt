@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /brand-og
+
+Sitemap: https://icontree.cosmoscope.workers.dev/sitemap.xml

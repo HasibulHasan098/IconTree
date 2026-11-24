@@ -20,12 +20,12 @@ const icons = [
   [FlashIcon, orange], [GiftIcon, red], [BookmarkIcon, green], [LocationIcon, blue],
 ] as const;
 
-export default function HeroArt() {
+export default function HeroArt({ mode = 'loop' }: { mode?: 'loop' | 'static' }) {
   return (
     <div className="hero-art" aria-hidden="true">
       {icons.map(([Ico, color], i) => (
         <div className="art-cell" key={i}>
-          <Ico size={72} color={color} mode="loop" className="ti" />
+          <Ico size={72} color={color} mode={mode} className="ti" />
         </div>
       ))}
     </div>
