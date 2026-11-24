@@ -1,0 +1,125 @@
+import './react-global';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Icon } from 'icon-tree-animate';
+import type { IconId } from 'icon-tree-animate';
+import ids from '../../data/icons.json';
+
+type Mode = 'static' | 'loop' | 'onClick' | 'hover';
+type Lang = 'react' | 'kotlin' | 'flutter';
+
+const MODES: [Mode, string][] = [['hover', 'Hover'], ['loop', 'Loop'], ['onClick', 'Click'], ['static', 'Static']];
+const SWATCHES = ['#ff5d73', '#ffc24b', '#3ee0b0', '#4aa8ff', '#7c6cff', '#e46bff'];
+const PAGE = 72;
+
+const kotlinMode = { static: 'Static', loop: 'Loop', onClick: 'OnClick', hover: 'Hover' };
+const flutterMode = { static: 'static', loop: 'loop', onClick: 'onClick', hover: 'hover' };
+
+function snippet(lang: Lang, id: string, color: string | null, mode: Mode, size: number) {
+  const hex = color?.replace('#', '').toUpperCase();
+  if (lang === 'react')
+    return `<Icon\n  id="${id}" size={${size}}${color ? `\n  color="${color}"` : ''}\n  mode="${mode}"\n/>`;
+  if (lang === 'kotlin')
+    return `Icon(\n  id = "${id}", size = ${size}.dp,${color ? `\n  color = Color(0xFF${hex}),` : ''}\n  mode = IconMode.${kotlinMode[mode]},\n)`;
+  return `TreeIcon(\n  id: '${id}', size: ${size},${color ? `\n  color: Color(0xFF${hex}),` : ''}\n  mode: IconMode.${flutterMode[mode]},\n)`;
+}
+
+function search(query: string): string[] {
+  const terms = query.trim().toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (!terms.length) return ids as string[];
+  return (ids as string[]).filter((id) => terms.some((t) => id.toLowerCase().includes(t)));
+}
+
+function useCopy() {
+  const [done, setDone] = useState<string | null>(null);
+  return [done, (key: string, text: string) => {
+    navigator.clipboard?.writeText(text);
+    setDone(key);
+    setTimeout(() => setDone(null), 1400);
+  }] as const;
+}
+
+function Tile({ id, selected, size, color, mode, onPick }: {
+  id: string; selected: boolean; size: number; color: string | null; mode: Mode; onPick: () => void;
+}) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '120px' });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  // Looping icons only animate while on screen.
+  const effective: Mode = mode === 'loop' && !visible ? 'static' : mode;
+  return (
+    <button ref={ref} type="button" className={`gtile${selected ? ' sel' : ''}`} onClick={onPick} title={id}>
+      <span className="gicon" style={{ width: size, height: size }}>
+        <Icon id={id as IconId} size={size} color={color ?? 'currentColor'} mode={effective} className="ti" />
+      </span>
+      <span className="gname">{id}</span>
+    </button>
+  );
+}
+
+export default function Playground() {
+  const [query, setQuery] = useState('');
+  const [mode, setMode] = useState<Mode>('hover');
+  const [color, setColor] = useState<string | null>(null);
+  const [size, setSize] = useState(56);
+  const [shown, setShown] = useState(PAGE);
+  const [selected, setSelected] = useState('heart');
+  const [lang, setLang] = useState<Lang>('react');
+  const [copied, copy] = useCopy();
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  const results = useMemo(() => search(query), [query]);
+  useEffect(() => setShown(PAGE), [query]);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown((n) => n + PAGE), { rootMargin: '400px' });
+    if (sentinel.current) io.observe(sentinel.current);
+    return () => io.disconnect();
+  }, [results]);
+
+  const code = snippet(lang, selected, color, mode === 'static' ? 'static' : mode, size);
+
+  return (
+    <div className="pg">
+      <div className="pg-main">
+        <div className="pg-controls">
+          <label className="search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder='Search icons, e.g. "arrow right" or "heart,star"' autoComplete="off" />
+          </label>
+          <div className="ctl-row">
+            <div className="seg" role="group" aria-label="Playback mode">
+              {MODES.map(([m, label]) => <button key={m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{label}</button>)}
+            </div>
+            <div className="swatches" role="group" aria-label="Color">
+              <button className={`sw auto${color === null ? ' on' : ''}`} title="Match theme" aria-label="Match theme" onClick={() => setColor(null)} />
+              {SWATCHES.map((c) => <button key={c} className={`sw${color === c ? ' on' : ''}`} style={{ background: c }} aria-label={c} onClick={() => setColor(c)} />)}
+              <label className="sw custom" title="Custom color"><input type="color" value={color ?? '#ffffff'} onChange={(e) => setColor(e.target.value)} /></label>
+            </div>
+            <label className="size">Size <input type="range" min={32} max={96} value={size} onChange={(e) => setSize(+e.target.value)} /></label>
+          </div>
+          <div className="count" aria-live="polite">{results.length} icon{results.length === 1 ? '' : 's'}</div>
+        </div>
+        <div className="grid">
+          {results.slice(0, shown).map((id) => (
+            <Tile key={id} id={id} size={size} color={color} mode={mode} selected={selected === id} onPick={() => setSelected(id)} />
+          ))}
+        </div>
+        {results.length === 0 && <p className="empty">No icons match “{query}”.</p>}
+        <div ref={sentinel} className="more" />
+      </div>
+      <aside className="pg-side">
+        <div className="side-preview"><Icon key={selected + (color ?? '')} id={selected as IconId} size={150} color={color ?? 'currentColor'} mode="loop" className="ti" /></div>
+        <div className="side-id"><code>{selected}</code>
+          <button className="copy" type="button" onClick={() => copy('id', selected)}>{copied === 'id' ? 'Copied' : 'Copy ID'}</button></div>
+        <div className="tabs" role="tablist">
+          {(['react', 'kotlin', 'flutter'] as Lang[]).map((l) => <button key={l} role="tab" className={`tab${lang === l ? ' on' : ''}`} onClick={() => setLang(l)}>{l === 'react' ? 'React' : l === 'kotlin' ? 'Kotlin' : 'Flutter'}</button>)}
+        </div>
+        <pre className="code"><code>{code}</code></pre>
+        <button className="btn btn-primary full" type="button" onClick={() => copy('code', code)}>{copied === 'code' ? 'Copied!' : 'Copy snippet'}</button>
+      </aside>
+    </div>
+  );
+}

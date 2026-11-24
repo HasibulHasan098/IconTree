@@ -1,13 +1,8 @@
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
+import react from '@astrojs/react';
 
 export default defineConfig({
-  output: 'server',
-  adapter: cloudflare({
-    platform: { type: 'pages' },
-    compatibilityDate: '2024-11-01',
-    compatibilityFlags: ['nodejs_compat'],
-  }),
+  output: 'static',
+  integrations: [react()],
   server: { port: 4321 },
-  trailingSlash: 'ignore',
 });

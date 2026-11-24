@@ -1,0 +1,56 @@
+---
+import { links, installs } from '../lib/links';
+const react = `import Icon from "icon-tree-animate";
+
+<Icon id="heart" size={24}
+  color="#e5484d" mode="onClick" />`;
+const kotlin = `Icon(
+  id = "heart", size = 24.dp,
+  color = Color(0xFFE5484D),
+  mode = IconMode.OnClick,
+)`;
+const flutter = `TreeIcon(
+  id: 'heart', size: 24,
+  color: Color(0xFFE5484D),
+  mode: IconMode.onClick,
+)`;
+const cards = [
+  { name: 'React', tag: 'npm', install: installs.react, code: react, link: links.npm, cta: 'View on npm', note: 'React 18+, ESM and CommonJS, TypeScript types, per-icon imports.' },
+  { name: 'Kotlin', tag: 'Jetpack Compose', install: installs.kotlin, code: kotlin, link: links.kotlin, cta: 'View on GitHub', note: 'Android API 24+, hardware-rendered, installs from JitPack.' },
+  { name: 'Flutter', tag: 'pub.dev', install: installs.flutter, code: flutter, link: links.flutter, cta: 'View on pub.dev', note: 'Android, iOS, web and desktop from one codebase.' },
+];
+const rows = [
+  ['Component', '<Icon />', 'Icon()', 'TreeIcon()'],
+  ['Color', 'color="#hex"', 'color = Color()', 'color: Color()'],
+  ['Modes', '"loop" · "hover"', 'IconMode.Loop', 'IconMode.loop'],
+  ['External trigger', 'bindId', 'IconTrigger', 'IconTrigger'],
+  ['Search', 'npx icontree search', 'IconTree.search()', 'IconTree.search()'],
+  ['Recolor JSON', 'recolorLottie()', 'recolorLottie()', 'recolorLottie()'],
+];
+---
+<section class="section" id="platforms">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Platforms</span>
+      <h2>Three integrations. One icon vocabulary.</h2>
+      <p>The same 946 icons, the same props and the same behavior, so web, Android and Flutter apps feel identical. There is no REST API: icons live inside your app.</p>
+    </div>
+    <div class="cards three">
+      {cards.map((c) => (
+        <article class="card plat reveal">
+          <div class="plat-head"><h3>{c.name}</h3><span class="chip">{c.tag}</span></div>
+          <p>{c.note}</p>
+          <div class="cmd small"><code>{c.install}</code></div>
+          <pre class="code"><code>{c.code}</code></pre>
+          <a class="btn btn-ghost full" href={c.link} target="_blank" rel="noopener">{c.cta} →</a>
+        </article>
+      ))}
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th></th><th>React</th><th>Kotlin</th><th>Flutter</th></tr></thead>
+        <tbody>{rows.map(([a, b, c, d]) => <tr><th scope="row">{a}</th><td><code>{b}</code></td><td><code>{c}</code></td><td><code>{d}</code></td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+</section>

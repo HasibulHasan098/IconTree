@@ -1,0 +1,28 @@
+---
+import FeatureIcon from './react/FeatureIcon.tsx';
+const items = [
+  ['Animated out of the box', 'Every icon is a Lottie animation. Pick a mode and it plays: no timelines, no extra animation code.', 'play'],
+  ['Fully offline', 'All 946 icons ship inside your package. No CDN, no API keys, no loading spinner, no privacy question.', 'shield-tick'],
+  ['Recolor at runtime', 'Tint any icon with one color. Solid fills and strokes follow it, and the default follows your theme.', 'brush'],
+  ['Four playback modes', 'Static, loop, click and hover, with the same names on every platform. Trigger playback from another button too.', 'mouse'],
+  ['Local search', 'Find icons by name with the same matching rules everywhere, from the CLI to your app. Nothing leaves the device.', 'search-normal'],
+  ['Tree-shakeable (React)', 'Import single icons by path and bundle only what you use, or resolve any ID at runtime with the generic component.', 'tree'],
+];
+---
+<section class="section alt" id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything an icon library should do.</h2>
+      <p>Built so a designer-grade animated icon is one line of code, on whichever stack you ship.</p>
+    </div>
+    <div class="cards">
+      {items.map(([t, d, p]) => (
+        <article class="card reveal">
+          <FeatureIcon client:visible id={p} />
+          <h3>{t}</h3><p>{d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

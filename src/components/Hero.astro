@@ -1,0 +1,33 @@
+---
+import HeroArt from './react/HeroArt.tsx';
+---
+<section class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <a class="pill" href="#platforms"><span class="dot"></span>v1.0 · now on npm, JitPack and pub.dev</a>
+      <h1>Animated icons for <span class="grad">every platform</span>.</h1>
+      <p class="lead">946 Lottie icons for React, Kotlin and Flutter. Recolor at runtime, play on hover or click, search locally. It all ships inside your app, so nothing is fetched.</p>
+      <div class="install" data-install>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab on" data-k="react">React</button>
+          <button role="tab" class="tab" data-k="kotlin">Kotlin</button>
+          <button role="tab" class="tab" data-k="flutter">Flutter</button>
+        </div>
+        <div class="cmd"><code id="install-cmd">npm install icon-tree-animate</code>
+          <button class="copy" type="button" data-copy-target="install-cmd" aria-label="Copy install command">Copy</button></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="#playground">Try the playground</a>
+        <a class="btn btn-ghost btn-lg" href="#platforms">See the code</a>
+      </div>
+    </div>
+    <HeroArt client:load />
+  </div>
+  <div class="wrap stats">
+    <div><b>946</b><span>animated icons</span></div>
+    <div><b>3</b><span>platforms</span></div>
+    <div><b>4</b><span>playback modes</span></div>
+    <div><b>0</b><span>network requests</span></div>
+  </div>
+</section>

@@ -1,26 +1,23 @@
 ---
 import '../styles/global.css';
-import lottieScriptUrl from 'lottie-web/build/player/lottie.min.js?url';
-
-interface Props {
-  title?: string;
-}
-
-const { title = 'IconTree' } = Astro.props;
+const { title, description } = Astro.props;
 ---
-
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0a0a0f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script is:inline src={lottieScriptUrl}></script>
+    <script is:inline>
+      const t = localStorage.getItem('theme');
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
   </head>
-  <body>
-    <slot />
-  </body>
+  <body><slot /></body>
 </html>
