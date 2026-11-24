@@ -28,10 +28,3 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn)
     setTimeout(() => (btn.textContent = old), 1400);
   }),
 );
-
-// Reveal on scroll
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
-  { threshold: 0.12 },
-);
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));

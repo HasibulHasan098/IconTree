@@ -1,26 +1,27 @@
 ---
 import FeatureIcon from './react/FeatureIcon.tsx';
 const items = [
-  ['Animated out of the box', 'Every icon is a Lottie animation. Pick a mode and it plays: no timelines, no extra animation code.', 'play'],
-  ['Fully offline', 'All 946 icons ship inside your package. No CDN, no API keys, no loading spinner, no privacy question.', 'shield-tick'],
-  ['Recolor at runtime', 'Tint any icon with one color. Solid fills and strokes follow it, and the default follows your theme.', 'brush'],
-  ['Four playback modes', 'Static, loop, click and hover, with the same names on every platform. Trigger playback from another button too.', 'mouse'],
-  ['Local search', 'Find icons by name with the same matching rules everywhere, from the CLI to your app. Nothing leaves the device.', 'search-normal'],
-  ['Tree-shakeable (React)', 'Import single icons by path and bundle only what you use, or resolve any ID at runtime with the generic component.', 'tree'],
+  ['Animated by default', 'Every icon is a Lottie animation. Choose a mode and it plays, with no timeline code.', 'play', '#2f7cf6'],
+  ['Works offline', 'All 946 icons are bundled in the package. Nothing is downloaded, and there are no keys or CDNs.', 'shield-tick', '#2fb463'],
+  ['Recolors in code', 'Pass one color and every solid fill and stroke follows it. Leave it out to match your theme.', 'brush', '#f08a1c'],
+  ['Four playback modes', 'Static, loop, click and hover use the same names on every platform.', 'mouse', '#a55bf0'],
+  ['Searches locally', 'Find icons by name with the same matching rules in the CLI and in your app.', 'search-normal', '#2f7cf6'],
+  ['Imports one at a time', 'In React, import a single icon by path so your bundle only carries what you use.', 'tree', '#2fb463'],
+  ['Follows your theme', 'The default color is your current text color, so icons match light and dark mode.', 'sun', '#f08a1c'],
+  ['Triggers from anywhere', 'Start an icon from a different button with bindId in React or IconTrigger in Kotlin and Flutter.', 'flash', '#ee4b55'],
 ];
 ---
 <section class="section alt" id="features">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Features</span>
-      <h2>Everything an icon library should do.</h2>
-      <p>Built so a designer-grade animated icon is one line of code, on whichever stack you ship.</p>
+      <h2>What you get</h2>
+      <p>The same behavior on web, Android and Flutter, from one icon set.</p>
     </div>
     <div class="cards">
-      {items.map(([t, d, p]) => (
-        <article class="card reveal">
-          <FeatureIcon client:visible id={p} />
-          <h3>{t}</h3><p>{d}</p>
+      {items.map(([t, d, id, c]) => (
+        <article class="card">
+          <div class="card-head"><FeatureIcon client:visible id={id} size={32} color={c} /><h3>{t}</h3></div>
+          <p>{d}</p>
         </article>
       ))}
     </div>

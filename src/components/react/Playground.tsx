@@ -8,7 +8,7 @@ type Mode = 'static' | 'loop' | 'onClick' | 'hover';
 type Lang = 'react' | 'kotlin' | 'flutter';
 
 const MODES: [Mode, string][] = [['hover', 'Hover'], ['loop', 'Loop'], ['onClick', 'Click'], ['static', 'Static']];
-const SWATCHES = ['#ff5d73', '#ffc24b', '#3ee0b0', '#4aa8ff', '#7c6cff', '#e46bff'];
+const SWATCHES = ['#ee4b55', '#f08a1c', '#2fb463', '#2f7cf6', '#a55bf0'];
 const PAGE = 72;
 
 const kotlinMode = { static: 'Static', loop: 'Loop', onClick: 'OnClick', hover: 'Hover' };

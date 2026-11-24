@@ -10,9 +10,9 @@ const qa = [
 ---
 <section class="section alt" id="faq">
   <div class="wrap narrow">
-    <div class="head"><span class="eyebrow">FAQ</span><h2>Questions, answered.</h2></div>
+    <div class="head"><h2>Common questions</h2></div>
     <div class="faq">
-      {qa.map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
+      {qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </div>
 </section>

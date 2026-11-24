@@ -13,18 +13,19 @@ import BookmarkIcon from 'icon-tree-animate/icons/bookmark';
 import LocationIcon from 'icon-tree-animate/icons/location';
 
 // Per-icon imports: the bundle only contains these twelve animations.
-const tiles = [
-  [HeartIcon, '#ff5d73'], [StarIcon, '#ffc24b'], [NotificationIcon, '#7c6cff'], [SettingIcon, '#3ee0b0'],
-  [HomeIcon, '#4aa8ff'], [CloudIcon, '#9aa4ff'], [CameraIcon, '#ff8a4b'], [MusicIcon, '#e46bff'],
-  [FlashIcon, '#ffd84b'], [GiftIcon, '#ff5d9e'], [BookmarkIcon, '#3ee0b0'], [LocationIcon, '#4aa8ff'],
+const blue = '#2f7cf6', green = '#2fb463', orange = '#f08a1c', purple = '#a55bf0', red = '#ee4b55';
+const icons = [
+  [HeartIcon, red], [StarIcon, orange], [NotificationIcon, purple], [SettingIcon, green],
+  [HomeIcon, blue], [CloudIcon, blue], [CameraIcon, orange], [MusicIcon, purple],
+  [FlashIcon, orange], [GiftIcon, red], [BookmarkIcon, green], [LocationIcon, blue],
 ] as const;
 
 export default function HeroArt() {
   return (
     <div className="hero-art" aria-hidden="true">
-      {tiles.map(([Ico, color], i) => (
-        <div className="tile" key={i} style={{ ['--d' as string]: `${(i % 4) * 0.35}s` }}>
-          <Ico size={76} color={color} mode="loop" className="ti" />
+      {icons.map(([Ico, color], i) => (
+        <div className="art-cell" key={i}>
+          <Ico size={72} color={color} mode="loop" className="ti" />
         </div>
       ))}
     </div>

@@ -15,14 +15,14 @@ const flutter = `TreeIcon(
   mode: IconMode.onClick,
 )`;
 const cards = [
-  { name: 'React', tag: 'npm', install: installs.react, code: react, link: links.npm, cta: 'View on npm', note: 'React 18+, ESM and CommonJS, TypeScript types, per-icon imports.' },
-  { name: 'Kotlin', tag: 'Jetpack Compose', install: installs.kotlin, code: kotlin, link: links.kotlin, cta: 'View on GitHub', note: 'Android API 24+, hardware-rendered, installs from JitPack.' },
+  { name: 'React', tag: 'npm', install: installs.react, code: react, link: links.npm, cta: 'View on npm', note: 'React 18 and later, ESM and CommonJS, TypeScript types and per-icon imports.' },
+  { name: 'Kotlin', tag: 'Jetpack Compose', install: installs.kotlin, code: kotlin, link: links.kotlin, cta: 'View on GitHub', note: 'Android API 24 and later, hardware rendered, installed from JitPack.' },
   { name: 'Flutter', tag: 'pub.dev', install: installs.flutter, code: flutter, link: links.flutter, cta: 'View on pub.dev', note: 'Android, iOS, web and desktop from one codebase.' },
 ];
 const rows = [
   ['Component', '<Icon />', 'Icon()', 'TreeIcon()'],
   ['Color', 'color="#hex"', 'color = Color()', 'color: Color()'],
-  ['Modes', '"loop" · "hover"', 'IconMode.Loop', 'IconMode.loop'],
+  ['Modes', '"loop", "hover"', 'IconMode.Loop', 'IconMode.loop'],
   ['External trigger', 'bindId', 'IconTrigger', 'IconTrigger'],
   ['Search', 'npx icontree search', 'IconTree.search()', 'IconTree.search()'],
   ['Recolor JSON', 'recolorLottie()', 'recolorLottie()', 'recolorLottie()'],
@@ -31,22 +31,24 @@ const rows = [
 <section class="section" id="platforms">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Platforms</span>
-      <h2>Three integrations. One icon vocabulary.</h2>
-      <p>The same 946 icons, the same props and the same behavior, so web, Android and Flutter apps feel identical. There is no REST API: icons live inside your app.</p>
+      <h2>One icon set, three integrations</h2>
+      <p>The same 946 icons with the same props and behavior. There is no REST API: the icons live inside your app.</p>
     </div>
-    <div class="cards three">
+    <div class="plat-list">
       {cards.map((c) => (
-        <article class="card plat reveal">
-          <div class="plat-head"><h3>{c.name}</h3><span class="chip">{c.tag}</span></div>
-          <p>{c.note}</p>
-          <div class="cmd small"><code>{c.install}</code></div>
+        <article class="plat">
+          <div>
+            <h3>{c.name}</h3>
+            <span class="tag">{c.tag}</span>
+            <p>{c.note}</p>
+            <div class="cmd small"><code>{c.install}</code></div>
+            <a class="btn btn-tint" href={c.link} target="_blank" rel="noopener">{c.cta}</a>
+          </div>
           <pre class="code"><code>{c.code}</code></pre>
-          <a class="btn btn-ghost full" href={c.link} target="_blank" rel="noopener">{c.cta} →</a>
         </article>
       ))}
     </div>
-    <div class="table-wrap reveal">
+    <div class="table-wrap">
       <table>
         <thead><tr><th></th><th>React</th><th>Kotlin</th><th>Flutter</th></tr></thead>
         <tbody>{rows.map(([a, b, c, d]) => <tr><th scope="row">{a}</th><td><code>{b}</code></td><td><code>{c}</code></td><td><code>{d}</code></td></tr>)}</tbody>
