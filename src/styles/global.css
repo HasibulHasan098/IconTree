@@ -194,37 +194,14 @@ details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .skill .cmd { background: var(--surface2); margin-bottom: 14px; }
 @media (max-width: 960px) { .skill { grid-template-columns: 1fr; } }
 
-/* Bento features */
-.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.bento > * { min-width: 0; }
-.bento .b2 { grid-column: span 2; }
-.bento .card { display: flex; flex-direction: column; }
-.bento .card p { margin-bottom: 0; }
-.bento code { background: var(--surface2); padding: 1px 6px; border-radius: 8px; corner-shape: superellipse(1.5); font-size: .9em; }
-.demo { margin-top: auto; padding-top: 16px; display: grid; gap: 12px; justify-items: start; }
-.demo-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-.demo-code { background: var(--surface2); padding: 4px 10px; border-radius: 12px; corner-shape: superellipse(1.5); font-size: 15px; }
-.demo.modes { grid-template-columns: repeat(4, 1fr); justify-items: stretch; }
-.mode { display: grid; justify-items: center; gap: 2px; padding: 12px 4px; background: var(--surface); border-radius: 22px; corner-shape: superellipse(1.5); text-align: center; }
-.mode b { font-size: 15px; margin-top: 4px; }
-.mode span { font-size: 13px; color: var(--muted); }
-.demo.trig { grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; grid-template-columns: auto auto 1fr; }
-.demo.trig span { font-size: 15px; }
-.section:not(.alt) .bento .card { background: var(--surface); }
-
-/* Hero wall */
-.wall { background: var(--surface); border-radius: 22px; corner-shape: superellipse(1.5); padding: 10px; }
-.wall-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 10px; }
-.wall-hint { color: var(--muted); font-size: 15px; }
-.wall-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.wall-tile { aspect-ratio: 1; display: grid; place-items: center; background: var(--bg); border-radius: 22px; corner-shape: superellipse(1.5); transition: background .1s; }
-.wall-tile:hover { background: var(--surface2); }
-
 /* Duotone showcase */
+.eyebrow { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-bottom: 10px; border-radius: 12px; corner-shape: superellipse(1.5); background: var(--accent-tint); color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
 .duo { display: grid; grid-template-columns: 1.05fr .95fr; gap: 8px; }
 .duo > * { min-width: 0; }
 .duo-stage, .duo-info, .duo-grid { background: var(--bg); border-radius: 22px; corner-shape: superellipse(1.5); }
-.duo-stage { padding: 20px; display: grid; gap: 16px; justify-items: center; align-content: start; }
+.duo-stage { padding: 20px; display: grid; gap: 16px; justify-items: center; align-content: start; position: relative; overflow: hidden; }
+.duo-stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--duo) 16%, transparent), transparent 62%); pointer-events: none; transition: background .2s; }
+.duo-stage > * { position: relative; }
 .duo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .duo-pair { margin: 0; display: grid; justify-items: center; gap: 8px; padding: 18px 8px 12px; border-radius: 22px; corner-shape: superellipse(1.5); background: var(--surface); }
 .duo-pair.on { background: var(--surface2); }
@@ -245,5 +222,5 @@ details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .duo-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; padding: 12px; }
 .duo-tile { aspect-ratio: 1; display: grid; place-items: center; border-radius: 22px; corner-shape: superellipse(1.5); background: var(--surface); transition: background .12s; }
 .duo-tile:hover { background: var(--surface2); }
-@media (max-width: 960px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .demo.trig { grid-template-columns: auto auto; } .demo.trig span { grid-column: 1 / -1; } .duo { grid-template-columns: 1fr; } .duo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .bento { grid-template-columns: 1fr; } .bento .b2 { grid-column: auto; } .demo.modes { grid-template-columns: repeat(2, 1fr); } .wall-hint { display: none; } .duo-stage, .duo-info { padding: 14px; } .duo-chip { width: 42px; height: 42px; } .duo-art { width: 104px; height: 104px; } .duo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .duo { grid-template-columns: 1fr; } .duo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .duo-stage, .duo-info { padding: 14px; } .duo-chip { width: 42px; height: 42px; } .duo-art { width: 104px; height: 104px; } .duo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
