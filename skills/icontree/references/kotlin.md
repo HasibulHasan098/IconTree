@@ -1,6 +1,6 @@
 # Kotlin, Jetpack Compose (IconTreeKotlin)
 
-Android minSdk 24, Compose. Add the JitPack repo (`maven("https://jitpack.io")` in `dependencyResolutionManagement.repositories`), then `implementation("com.github.HasibulHasan098:IconTreeKotlin:1.0.0")`. Source: https://github.com/HasibulHasan098/IconTreeKotlin
+Android minSdk 24, Compose. Add the JitPack repo (`maven("https://jitpack.io")` in `dependencyResolutionManagement.repositories`), then `implementation("com.github.HasibulHasan098:IconTreeKotlin:1.1.0")`. Source: https://github.com/HasibulHasan098/IconTreeKotlin
 
 ```kotlin
 import com.icontree.animate.Icon
@@ -9,8 +9,9 @@ import com.icontree.animate.IconMode
 Icon(id = "heart", size = 24.dp, color = Color(0xFFE5484D), mode = IconMode.OnClick, onClick = { save() })
 ```
 
-`Icon(id, modifier, size: Dp = 24.dp, color: Color = Color.Unspecified, mode: IconMode = IconMode.Static, onClick: (() -> Unit)? = null, trigger: IconTrigger? = null, resetAfterPlay: Boolean = true)`
+`Icon(id, modifier, size: Dp = 24.dp, color: Color = Color.Unspecified, mode: IconMode = IconMode.Static, onClick: (() -> Unit)? = null, trigger: IconTrigger? = null, resetAfterPlay: Boolean = true, type: IconType = IconType.Outline)`
 
+- `IconType`: `Outline` (default) or `Duotone` (651 icons, IDs in `duotoneIconIds`; other IDs render nothing). `IconTree.idsFor(IconType.Duotone)`, `IconTree.search(q, type = IconType.Duotone)`.
 - `IconMode`: `Static`, `Loop`, `OnClick`, `Hover` (pointer hover only).
 - `Color.Unspecified` follows `LocalContentColor`.
 - External trigger: `val trigger = rememberIconTrigger()`, pass `trigger = trigger` to an `OnClick` icon, call `trigger.play()` from a Button.

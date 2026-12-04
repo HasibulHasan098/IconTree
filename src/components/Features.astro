@@ -1,29 +1,46 @@
 ---
 import FeatureIcon from './react/FeatureIcon.tsx';
-const items = [
-  ['Animated by default', 'Every icon is a Lottie animation. Choose a mode and it plays, with no timeline code.', 'play', '#2f7cf6'],
-  ['Works offline', 'All 946 icons are bundled in the package. Nothing is downloaded, and there are no keys or CDNs.', 'shield-tick', '#2fb463'],
-  ['Recolors in code', 'Pass one color and every solid fill and stroke follows it. Leave it out to match your theme.', 'brush', '#f08a1c'],
-  ['Four playback modes', 'Static, loop, click and hover use the same names on every platform.', 'mouse', '#a55bf0'],
-  ['Searches locally', 'Find icons by name with the same matching rules in the CLI and in your app.', 'search-normal', '#2f7cf6'],
-  ['Imports one at a time', 'In React, import a single icon by path so your bundle only carries what you use.', 'tree', '#2fb463'],
-  ['Follows your theme', 'The default color is your current text color, so icons match light and dark mode.', 'sun', '#f08a1c'],
-  ['Triggers from anywhere', 'Start an icon from a different button with bindId in React or IconTrigger in Kotlin and Flutter.', 'flash', '#ee4b55'],
+import { RecolorTile, ModesTile, TriggerTile, DuoTile } from './react/Bento.tsx';
+const small = [
+  ['Works offline', 'Every animation is bundled in the package. No CDN, no key, no request after install.', 'shield-tick', '#2fb463'],
+  ['Searches locally', 'Look icons up by name from the CLI or from your own code. Same matching everywhere.', 'search-normal', '#2f7cf6'],
+  ['Imports one at a time', 'In React, import a single icon by path and your bundle carries only that animation.', 'tree', '#2fb463'],
+  ['Follows your theme', 'No color set? The icon takes your text color, so light and dark mode just work.', 'sun', '#f08a1c'],
 ];
 ---
 <section class="section alt" id="features">
   <div class="wrap">
     <div class="head">
-      <h2>What you get</h2>
-      <p>The same behavior on web, Android and Flutter, from one icon set.</p>
+      <h2>What is inside</h2>
+      <p>These tiles run the real library, so poke them.</p>
     </div>
-    <div class="cards">
-      {items.map(([t, d, id, c]) => (
+    <div class="bento">
+      <article class="card b2">
+        <div class="card-head"><FeatureIcon client:visible id="brush" size={32} color="#f08a1c" /><h3>Recolors in code</h3></div>
+        <p>One color prop tints every fill and stroke. Pick one below.</p>
+        <RecolorTile client:visible />
+      </article>
+      <article class="card b2">
+        <div class="card-head"><FeatureIcon client:visible id="mouse" size={32} color="#a55bf0" /><h3>Four playback modes</h3></div>
+        <p>Static, loop, click and hover use the same names on every platform.</p>
+        <ModesTile client:visible />
+      </article>
+      {small.map(([t, d, id, c]) => (
         <article class="card">
           <div class="card-head"><FeatureIcon client:visible id={id} size={32} color={c} /><h3>{t}</h3></div>
           <p>{d}</p>
         </article>
       ))}
+      <article class="card b2">
+        <div class="card-head"><FeatureIcon client:visible id="flash" size={32} color="#ee4b55" /><h3>Starts from anywhere</h3></div>
+        <p>Trigger an icon from a different button with <code>bindId</code> in React or <code>IconTrigger</code> in Kotlin and Flutter.</p>
+        <TriggerTile client:visible />
+      </article>
+      <article class="card b2">
+        <div class="card-head"><FeatureIcon client:visible id="magicpen" size={32} color="#2f7cf6" /><h3>Duotone when you want weight</h3></div>
+        <p>651 icons add a soft fill under the outline, in the same one color.</p>
+        <DuoTile client:visible />
+      </article>
     </div>
   </div>
 </section>

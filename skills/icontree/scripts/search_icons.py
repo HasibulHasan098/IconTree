@@ -3,13 +3,16 @@
 
   python search_icons.py "arrow right"      # IDs containing any term (spaces/commas separate terms)
   python search_icons.py --check heart star # report which IDs exist, suggest close matches for the rest
+  python search_icons.py --duotone heart    # add --duotone to use only the 651 duotone icons
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-ids = json.loads((Path(__file__).resolve().parent.parent / "assets" / "icon-names.json").read_text())
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+DUOTONE = "--duotone" in sys.argv
+ids = json.loads((ASSETS / ("icon-names-duotone.json" if DUOTONE else "icon-names.json")).read_text())
 
 
 def search(query: str):
@@ -18,6 +21,7 @@ def search(query: str):
 
 
 def main(argv):
+    argv = [a for a in argv if a != "--duotone"]
     if not argv:
         print(__doc__)
         return 1
@@ -34,7 +38,7 @@ def main(argv):
         return 1 if bad else 0
     hits = search(" ".join(argv))
     print("\n".join(hits) if hits else "No icons found")
-    print(f"-- {len(hits)} of {len(ids)} icons", file=sys.stderr)
+    print(f"-- {len(hits)} of {len(ids)} {'duotone ' if DUOTONE else ''}icons", file=sys.stderr)
     return 0
 
 
