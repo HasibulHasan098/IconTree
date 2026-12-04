@@ -1,0 +1,15 @@
+---
+import DuotoneShowcase from './react/DuotoneShowcase.tsx';
+import duotone from '../data/duotone-icons.json';
+import icons from '../data/icons.json';
+---
+<section class="section alt" id="duotone">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">New</span>
+      <h2>Duotone icons</h2>
+      <p>{duotone.length} icons now come in a two-tone style: a solid outline over a soft fill. Same animations, same one-color API, on React, Kotlin and Flutter.</p>
+    </div>
+    <DuotoneShowcase client:visible total={duotone.length} outlineTotal={icons.length} />
+  </div>
+</section>

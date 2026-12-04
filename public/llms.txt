@@ -1,6 +1,6 @@
 # IconTree
 
-> IconTree is an offline library of 946 animated Lottie icons for React, Kotlin (Jetpack Compose) and Flutter. Icons are bundled in each package, can be recolored in code, and play in static, loop, click or hover modes. There is no REST API.
+> IconTree is an offline library of 946 animated Lottie icons (651 also in duotone, via type="duotone") for React, Kotlin (Jetpack Compose) and Flutter. Icons are bundled in each package, can be recolored in code, and play in static, loop, click or hover modes. There is no REST API.
 
 ## Packages
 - [React: icon-tree-animate on npm](https://www.npmjs.com/package/icon-tree-animate): `npm install icon-tree-animate`

@@ -193,3 +193,34 @@ details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .skill .fine { margin: 10px 0 0; font-size: 13px; }
 .skill .cmd { background: var(--surface2); margin-bottom: 14px; }
 @media (max-width: 960px) { .skill { grid-template-columns: 1fr; } }
+
+/* Duotone showcase */
+.eyebrow { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-bottom: 10px; border-radius: 12px; corner-shape: superellipse(1.5); background: var(--accent-tint); color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.duo { display: grid; grid-template-columns: 1.05fr .95fr; gap: 8px; }
+.duo > * { min-width: 0; }
+.duo-stage, .duo-info, .duo-grid { background: var(--bg); border-radius: 22px; corner-shape: superellipse(1.5); }
+.duo-stage { padding: 20px; display: grid; gap: 16px; justify-items: center; align-content: start; position: relative; overflow: hidden; }
+.duo-stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--duo) 16%, transparent), transparent 62%); pointer-events: none; transition: background .2s; }
+.duo-stage > * { position: relative; }
+.duo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.duo-pair { margin: 0; display: grid; justify-items: center; gap: 8px; padding: 18px 8px 12px; border-radius: 22px; corner-shape: superellipse(1.5); background: var(--surface); }
+.duo-pair.on { background: var(--surface2); }
+.duo-pair figcaption { font-size: 15px; font-weight: 600; color: var(--muted); }
+.duo-pair.on figcaption { color: var(--text); }
+.duo-art { width: 132px; height: 132px; display: grid; place-items: center; }
+.duo-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.duo-chip { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 24px; corner-shape: superellipse(1.5); background: transparent; }
+.duo-chip:hover { background: var(--surface); }
+.duo-chip.on { background: var(--accent-tint); }
+.duo-info { padding: 22px; display: grid; gap: 14px; align-content: start; }
+.duo-info p { margin: 0; color: var(--muted); font-size: 15px; }
+.duo-info .code { background: var(--surface); }
+.duo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duo-stats div { background: var(--surface); padding: 14px 16px; border-radius: 22px; corner-shape: superellipse(1.5); }
+.duo-stats b { display: block; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+.duo-stats span { color: var(--muted); font-size: 15px; }
+.duo-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; padding: 12px; }
+.duo-tile { aspect-ratio: 1; display: grid; place-items: center; border-radius: 22px; corner-shape: superellipse(1.5); background: var(--surface); transition: background .12s; }
+.duo-tile:hover { background: var(--surface2); }
+@media (max-width: 960px) { .duo { grid-template-columns: 1fr; } .duo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .duo-stage, .duo-info { padding: 14px; } .duo-chip { width: 42px; height: 42px; } .duo-art { width: 104px; height: 104px; } .duo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

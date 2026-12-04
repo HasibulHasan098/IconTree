@@ -8,6 +8,6 @@ export const links = {
 };
 export const installs = {
   react: 'npm install icon-tree-animate',
-  kotlin: 'implementation("com.github.HasibulHasan098:IconTreeKotlin:1.0.0")',
+  kotlin: 'implementation("com.github.HasibulHasan098:IconTreeKotlin:1.1.0")',
   flutter: 'flutter pub add icon_tree_animate',
 };

@@ -4,7 +4,7 @@ import { links } from './links';
 export const SITE = 'https://icontree.cosmoscope.workers.dev';
 export const title = 'IconTree: Animated Icons for React, Kotlin and Flutter';
 export const description =
-  'IconTree is an offline library of 946 animated Lottie icons for React, Kotlin (Jetpack Compose) and Flutter. Recolor in code, hover and click modes, search.';
+  'IconTree is an offline library of 946 animated Lottie icons (651 also in duotone) for React, Kotlin (Jetpack Compose) and Flutter. Recolor in code, hover and click modes, search.';
 export const keywords =
   'IconTree, Icon Tree, icon-tree-animate, animated icons, Lottie icons, animated icon library, React animated icons, Jetpack Compose icons, Flutter animated icons, offline icons, recolorable icons';
 

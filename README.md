@@ -1,6 +1,6 @@
 # IconTree: website
 
-Landing page for **IconTree**: 946 animated, recolorable, offline Lottie icons for React, Kotlin and Flutter.
+Landing page for **IconTree**: 946 animated, recolorable, offline Lottie icons (plus 651 duotone variants) for React, Kotlin and Flutter.
 
 - React / npm: https://www.npmjs.com/package/icon-tree-animate
 - Kotlin (Jetpack Compose): https://github.com/HasibulHasan098/IconTreeKotlin
