@@ -35,9 +35,10 @@ const dir = pngs.map((png, i) => {
 writeFileSync(new URL('favicon.ico', root), Buffer.concat([head, ...dir, ...pngs]));
 
 // Social banners from the /brand-og page
+const site = process.env.SITE_URL ?? 'http://localhost:4321';
 async function banner(w, h, out) {
   await page.setViewportSize({ width: w, height: h });
-  await page.goto('http://127.0.0.1:4321/brand-og', { waitUntil: 'networkidle' });
+  await page.goto(`${site}/brand-og`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.querySelectorAll('.hero-art svg').length >= 12);
   await page.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' });
   await page.waitForTimeout(1200);

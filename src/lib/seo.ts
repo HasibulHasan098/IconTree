@@ -30,7 +30,7 @@ export const jsonLd = {
       alternateName: ['Icon Tree', 'icon-tree-animate', 'IconTreeKotlin', 'icon_tree_animate'],
       description,
       url: `${SITE}/`,
-      image: `${SITE}/og-image.png`,
+      image: `${SITE}/og-image.png?v=2`,
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'Icon library',
       operatingSystem: 'Web, Android, iOS, Windows, macOS, Linux',
