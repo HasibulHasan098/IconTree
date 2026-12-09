@@ -4,10 +4,12 @@
 
 ## Packages
 - [React: icon-tree-animate on npm](https://www.npmjs.com/package/icon-tree-animate): `npm install icon-tree-animate`
-- [React browser build (UMD + ESM, no bundler)](https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js): script-tag or ES-module use straight from a CDN
+- [React browser build on cdnjs (UMD)](https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/icon-tree-animate.min.js): script-tag or ES-module use from cdnjs (also jsDelivr and unpkg)
+- [React browser build ESM on cdnjs](https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/index.js): ES module entry with per-icon chunks
 - [Kotlin: IconTreeKotlin](https://github.com/HasibulHasan098/IconTreeKotlin): JitPack `com.github.HasibulHasan098:IconTreeKotlin:1.1.0`
 - [Flutter: icon_tree_animate on pub.dev](https://pub.dev/packages/icon_tree_animate): `flutter pub add icon_tree_animate`
 
 ## Resources
 - [Website and icon browser](https://icontree.cosmoscope.workers.dev/)
-- [Claude skill (icontree.skill)](https://icontree.cosmoscope.workers.dev/skill/icontree.skill): teaches Claude the props, icon IDs and pitfalls for all three packages
+- [Claude skill (icontree.skill)](https://icontree.cosmoscope.workers.dev/skill/icontree.skill): teaches Claude the props, icon IDs and pitfalls for React, Kotlin, Flutter and browser/CDN use
+- [CDN demo (single file, all CDNs)](https://icontree.cosmoscope.workers.dev/cdn-demo.html): live demo loading IconTree from cdnjs, jsDelivr and unpkg

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IconTree CDN demo (single file)</title>
+  <meta name="description" content="Single-file demo showing IconTree working from every CDN: cdnjs, jsDelivr (npm), jsDelivr (GitHub) and unpkg.">
+  <style>
+    :root { --bg:#ffffff; --surface:#f7f7f7; --line:#ececec; --text:#1a1a1a; --muted:#6b6b6b; --green:#2fb463; --blue:#2f7cf6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.45; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 56px; }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -.02em; }
+    .lead { margin: 0 0 24px; color: var(--muted); max-width: 760px; }
+    .note { background: #f0faf4; border: 1px solid #d7efe1; color: #1f6a41; padding: 12px 14px; border-radius: 14px; margin: 0 0 24px; font-size: 14px; }
+    section { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin: 0 0 16px; }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    .sec-name { display: inline-block; font-size: 12px; font-weight: 700; color: #0a5fd6; background: #e8f1ff; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+    .cell { width: 96px; text-align: center; }
+    .icon-box { height: 72px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 8px; }
+    .label { font-size: 12px; color: var(--muted); word-break: break-word; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    button.ctrl { height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #d8d8d8; background: #fff; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+    button.ctrl.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+    .swatch { width: 28px; height: 28px; border-radius: 999px; border: 2px solid transparent; padding: 0; cursor: pointer; }
+    .swatch.on { border-color: #1a1a1a; box-shadow: inset 0 0 0 2px #fff; }
+    pre { margin: 14px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; overflow: auto; font-size: 12px; line-height: 1.5; color: #333; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .trigger-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .play-btn { height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    .cdn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .cdn-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .cdn-card h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #ececec; color: #555; }
+    .badge.ok { background: #e8f7ee; color: #1f7a45; }
+    .badge.err { background: #fdebec; color: #b4232c; }
+    .badge.wait { background: #fff7e6; color: #9a5b00; }
+    .cdn-url { font-size: 11px; color: var(--muted); word-break: break-all; margin: 6px 0 10px; display: block; }
+    .cdn-render { min-height: 72px; display: flex; align-items: center; gap: 10px; }
+    .cdn-meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    footer { margin-top: 22px; color: var(--muted); font-size: 13px; }
+    a { color: #0a5fd6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>IconTree CDN demo</h1>
+    <p class="lead">A single HTML file that proves IconTree works from every CDN service. Each CDN section below loads the real library and renders a live icon.</p>
+    <div class="note">All four CDN services serve the same <code>icon-tree-animate@0.3.2</code> browser build. React/ReactDOM are loaded once as globals; each UMD build is loaded and checked by CDN name.</div>
+    <div id="app"></div>
+    <footer>
+      More: <a href="https://cdnjs.com/libraries/icon-tree-animate">cdnjs</a> ·
+      <a href="https://www.jsdelivr.com/package/npm/icon-tree-animate">jsDelivr</a> ·
+      <a href="https://unpkg.com/browse/icon-tree-animate@0.3.2/">unpkg</a> ·
+      <a href="https://www.npmjs.com/package/icon-tree-animate">npm</a>
+    </footer>
+  </div>
+
+  <!-- React globals (shared by every CDN UMD build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+
+  <script>
+    // ============================================================
+    // Section A: CDN registry (name + URLs used in this file)
+    // ============================================================
+    const CDNS = [
+      { name: 'cdnjs', kind: 'UMD', note: 'cdnjs (ajax.cloudflare.com) serving the npm auto-updated package.', icon: 'heart', color: '#e5484d',
+        url: 'https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/icon-tree-animate.min.js',
+        esm: 'https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/index.js' },
+      { name: 'jsDelivr (npm)', kind: 'UMD', note: 'jsDelivr serving the npm package.', icon: 'star', color: '#f08a1c',
+        url: 'https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js',
+        esm: 'https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/esm/index.js' },
+      { name: 'jsDelivr (GitHub)', kind: 'UMD', note: 'jsDelivr serving the GitHub release tag (no npm needed).', icon: 'cloud', color: '#2fb463',
+        url: 'https://cdn.jsdelivr.net/gh/HasibulHasan098/icon-tree-npm@v0.3.2/dist-browser/umd/icon-tree-animate.min.js',
+        esm: 'https://cdn.jsdelivr.net/gh/HasibulHasan098/icon-tree-npm@v0.3.2/dist-browser/esm/index.js' },
+      { name: 'unpkg', kind: 'UMD', note: 'unpkg serving the npm package.', icon: 'flash', color: '#2f7cf6',
+        url: 'https://unpkg.com/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js',
+        esm: 'https://unpkg.com/icon-tree-animate@0.3.2/dist-browser/esm/index.js' }
+    ];
+
+    // ============================================================
+    // Section B: Load one UMD script and capture window.IconTreeAnimate
+    // (each UMD build assigns the same global, so we snapshot per load)
+    // ============================================================
+    function loadUmd(url) {
+      return new Promise((resolve) => {
+        const prev = window.IconTreeAnimate;
+        try { delete window.IconTreeAnimate; } catch (_) { window.IconTreeAnimate = undefined; }
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onload = () => {
+          const api = window.IconTreeAnimate || prev;
+          resolve({ ok: !!(api && api.Icon), api: api || prev || null });
+        };
+        s.onerror = () => resolve({ ok: false, api: prev || null, error: 'Failed to load script' });
+        document.head.appendChild(s);
+      });
+    }
+
+    const e = React.createElement;
+
+    function Cell(props) {
+      return e('div', { className: 'cell' },
+        e('div', { className: 'icon-box' },
+          props.IconComp
+            ? e(props.IconComp, { id: props.id, type: props.type || 'outline', size: 40, color: props.color, mode: props.mode })
+            : e('div', { style: { color: '#999', fontSize: 12 } }, '...')
+        ),
+        e('div', { className: 'label' }, props.label || props.id)
+      );
+    }
+
+    function CdnCard({ def, state }) {
+      const status = !state ? 'wait' : (state.ok ? 'ok' : 'err');
+      const text = !state ? 'loading...' : (state.ok ? 'loaded' : 'error');
+      const meta = state && state.ok
+        ? ((state.api.iconIds || []).length + ' outline icons, ' + ((state.api.duotoneIconIds || []).length) + ' duotone')
+        : (state && state.error ? state.error : 'Loading UMD build...');
+      return e('div', { className: 'cdn-card' },
+        e('h3', null, def.name, ' ', e('span', { className: 'badge ' + status }, text)),
+        e('div', { className: 'cdn-url' }, def.url),
+        e('p', { style: { margin: '0 0 10px', fontSize: 13 } }, def.note),
+        e('div', { className: 'cdn-render' },
+          e('div', { className: 'icon-box', style: { width: 72, height: 72, marginBottom: 0 } },
+            state && state.ok && state.api
+              ? e(state.api.Icon, { id: def.icon || 'heart', size: 40, color: def.color, mode: 'loop' })
+              : e('div', { style: { color: '#999', fontSize: 12 } }, status === 'err' ? 'failed' : '...')
+          ),
+          e('div', null,
+            e('div', { style: { fontSize: 13, fontWeight: 600 } }, 'Live render from this CDN'),
+            e('div', { className: 'cdn-meta' }, meta)
+          )
+        ),
+        e('pre', { style: { marginTop: 10 } }, e('code', null,
+          '<script src="' + def.url + '"><\/script>\n<script>\n  const { Icon } = window.IconTreeAnimate;\n<\/script>'))
+      );
+    }
+
+    function ModesSection({ IconComp }) {
+      const [mode, setMode] = React.useState('hover');
+      const modes = ['static', 'loop', 'onClick', 'hover'];
+      return e('section', null,
+        e('div', { className: 'sec-name' }, 'Section 3'),
+        e('h2', null, 'Playback modes'),
+        e('p', null, 'The same icon, four modes. Hover and onClick play once; loop repeats; static shows the first frame.'),
+        e('div', { className: 'controls' },
+          modes.map(m => e('button', { key: m, type: 'button', className: 'ctrl' + (mode === m ? ' on' : ''), onClick: () => setMode(m) }, m))
+        ),
+        e('div', { className: 'row' },
+          ['heart', 'star', 'notification', 'flash', 'gift', 'bookmark'].map(id => e(Cell, { key: id, IconComp, id, color: '#2f7cf6', mode }))
+        )
+      );
+    }
+
+    function RecolorSection({ IconComp }) {
+      const [color, setColor] = React.useState('#2fb463');
+      const SWATCHES = ['#1a1a1a', '#e5484d', '#f08a1c', '#2fb463', '#2f7cf6', '#a55bf0'];
+      return e('section', null,
+        e('div', { className: 'sec-name' }, 'Section 4'),
+        e('h2', null, 'Recolor'),
+        e('p', null, 'One color prop tints every solid fill and stroke.'),
+        e('div', { className: 'controls' },
+          SWATCHES.map(c => e('button', { key: c, type: 'button', 'aria-label': c, className: 'swatch' + (color === c ? ' on' : ''), style: { background: c }, onClick: () => setColor(c) }))
+        ),
+        e('div', { className: 'row' },
+          ['home', 'cloud', 'camera', 'music', 'location', 'setting-2'].map(id => e(Cell, { key: id + color, IconComp, id, color, mode: 'loop' }))
+        )
+      );
+    }
+
+    function App() {
+      const [states, setStates] = React.useState({});
+      const [active, setActive] = React.useState(null);
+
+      React.useEffect(() => {
+        let cancelled = false;
+        (async () => {
+          for (const def of CDNS) {
+            const result = await loadUmd(def.url);
+            if (cancelled) return;
+            setStates(s => Object.assign({}, s, { [def.name]: result }));
+            if (result.ok && result.api) setActive(a => a || result.api);
+          }
+        })();
+        return () => { cancelled = true; };
+      }, []);
+
+      const IconComp = active ? active.Icon : null;
+      const iconCount = active && active.iconIds ? active.iconIds.length : '...';
+      const duoCount = active && active.duotoneIconIds ? active.duotoneIconIds.length : '...';
+
+      return e(React.Fragment, null,
+        e('section', null,
+          e('div', { className: 'sec-name' }, 'Section 1'),
+          e('h2', null, 'CDN services (all 4)'),
+          e('p', null, 'This file loads IconTree from each CDN below and renders a live icon from that exact URL.'),
+          e('div', { className: 'cdn-grid' }, CDNS.map(def => e(CdnCard, { key: def.name, def, state: states[def.name] })))
+        ),
+        e('section', null,
+          e('div', { className: 'sec-name' }, 'Section 2'),
+          e('h2', null, 'Outline icons'),
+          e('p', null, 'Rendered after the first CDN loads. ' + iconCount + ' outline icons available.'),
+          e('div', { className: 'row' },
+            ['heart','home','notification','star','setting-2','cloud','camera','music','flash','gift','bookmark','location'].map(id => e(Cell, { key: id, IconComp, id, color: '#1a1a1a', mode: 'hover' }))
+          )
+        ),
+        e('section', null,
+          e('div', { className: 'sec-name' }, 'Section 2b'),
+          e('h2', null, 'Duotone icons'),
+          e('p', null, 'Same icons with a soft 30% fill. ' + duoCount + ' duotone variants available.'),
+          e('div', { className: 'row' },
+            ['heart','home','notification','folder','star','crown','cup','sun'].map(id => e(Cell, { key: id, IconComp, id, type: 'duotone', color: '#2f7cf6', mode: 'hover' }))
+          )
+        ),
+        e(ModesSection, { IconComp }),
+        e(RecolorSection, { IconComp }),
+        e('section', null,
+          e('div', { className: 'sec-name' }, 'Section 5'),
+          e('h2', null, 'External trigger (bindId)'),
+          e('p', null, 'The button is separate from the icon. Clicking the button plays the onClick icon through bindId.'),
+          e('div', { className: 'trigger-row' },
+            e('div', { className: 'icon-box', style: { width: 96, height: 96 } }, IconComp ? e(IconComp, { id: 'notification', size: 56, color: '#e5484d', mode: 'onClick', bindId: 'play-bell' }) : null),
+            e('button', { id: 'play-bell', type: 'button', className: 'play-btn' }, 'Play notification')
+          )
+        ),
+        e('section', null,
+          e('div', { className: 'sec-name' }, 'Section 6'),
+          e('h2', null, 'ESM URLs (all 4 CDNs)'),
+          e('p', null, 'Each CDN also serves the ESM entry. The ESM entry uses relative chunk imports, so the whole dist-browser/esm/ tree must be served (all four do).'),
+          e('pre', null, e('code', null, CDNS.map(d => d.name + ' (ESM)\n' + d.esm).join('\n\n')))
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('app')).render(e(App));
+  </script>
+</body>
+</html>

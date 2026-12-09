@@ -35,14 +35,14 @@ import HeartDuo from "icon-tree-animate/icons/duotone/heart"; // tree-shakeable
 
 ## Browser and CDN (no bundler)
 
-`dist-browser/` ships a UMD file and an ESM entry. React is never bundled: both builds read the `React` and `ReactDOM` globals, so load React 18+ first.
+`dist-browser/` ships a UMD file and an ESM entry. React is never bundled: both builds read the `React` and `ReactDOM` globals, so load React 18+ first. CDN options (all live for `@0.3.2`): cdnjs, jsDelivr (npm), jsDelivr (GitHub tag), unpkg.
 
 UMD, one file (`window.IconTreeAnimate`):
 
 ```html
-<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/icon-tree-animate.min.js"></script>
 <script>
   const { Icon } = window.IconTreeAnimate;
   ReactDOM.createRoot(document.getElementById("app")).render(
@@ -55,13 +55,17 @@ ESM, recommended: each icon is fetched from `chunks/` only when it first renders
 
 ```html
 <script type="module">
-  import { Icon } from "https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/esm/index.js";
+  import { Icon } from "https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/index.js";
   // React and ReactDOM globals must already be loaded
 </script>
 ```
 
-- The ESM entry uses relative imports for its icon chunks, so the CDN must serve the whole `dist-browser/esm/` tree. jsDelivr, unpkg and cdnjs do; do not copy only `index.js`.
-- Same files on the GitHub tag: `https://cdn.jsdelivr.net/gh/HasibulHasan098/icon-tree-npm@v0.3.2/dist-browser/...`.
+- The ESM entry uses relative imports for its icon chunks, so the CDN must serve the whole `dist-browser/esm/` tree. cdnjs, jsDelivr, and unpkg do; do not copy only `index.js`.
+- Equivalent URLs:
+  - cdnjs: `https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/icon-tree-animate.min.js` (UMD) / `.../0.3.2/index.js` (ESM)
+  - jsDelivr npm: `https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js` / `.../dist-browser/esm/index.js`
+  - jsDelivr GitHub tag: `https://cdn.jsdelivr.net/gh/HasibulHasan098/icon-tree-npm@v0.3.2/dist-browser/...`
+  - unpkg: `https://unpkg.com/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js` / `.../dist-browser/esm/index.js`
 - Use the ESM build when page weight matters; the UMD build includes the whole registry.
 
 CLI: `npx icontree search "arrow right"`.

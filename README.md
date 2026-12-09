@@ -2,6 +2,9 @@
 
 Landing page for **IconTree**: 946 animated, recolorable, offline Lottie icons (plus 651 duotone variants) for React, Kotlin, Flutter and the browser (UMD or ESM from a CDN, no bundler).
 
+- Live site: https://icontree.cosmoscope.workers.dev/
+- Single-file CDN demo (cdnjs, jsDelivr, unpkg): https://icontree.cosmoscope.workers.dev/cdn-demo.html
+
 - React / npm: https://www.npmjs.com/package/icon-tree-animate
 - Kotlin (Jetpack Compose): https://github.com/HasibulHasan098/IconTreeKotlin
 - Flutter: https://pub.dev/packages/icon_tree_animate

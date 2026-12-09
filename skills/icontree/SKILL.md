@@ -9,11 +9,11 @@ IconTree is one set of 946 animated Lottie icons, 651 of which also come in a du
 
 | Platform | Package | Install |
 |---|---|---|
-| React | `icon-tree-animate` (npm, or the browser build on jsDelivr/cdnjs) | `npm install icon-tree-animate` (0.3.2 or newer for duotone and the browser/CDN build) |
+| React | `icon-tree-animate` (npm, or the browser build from a CDN) | `npm install icon-tree-animate` (0.3.2 or newer for duotone and the browser/CDN build) |
 | Kotlin, Jetpack Compose | IconTreeKotlin (JitPack) | `implementation("com.github.HasibulHasan098:IconTreeKotlin:1.1.0")` plus `maven("https://jitpack.io")` |
 | Flutter | `icon_tree_animate` (pub.dev) | `flutter pub add icon_tree_animate` (1.1.0 or newer for duotone) |
 
-React works with or without a bundler. Bundled apps import the package; a plain HTML page loads React, ReactDOM and the browser build from a CDN and uses `window.IconTreeAnimate` (UMD) or imports the ESM entry. React is never bundled. See `references/react.md`.
+React works with or without a bundler. Bundled apps import the package; a plain HTML page loads React, ReactDOM and the browser build from a CDN and uses `window.IconTreeAnimate` (UMD) or imports the ESM entry. React is never bundled. CDN options: cdnjs, jsDelivr (npm), jsDelivr (GitHub tag), unpkg. See `references/react.md`.
 
 ## Workflow
 
