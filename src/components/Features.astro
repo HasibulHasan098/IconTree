@@ -2,11 +2,11 @@
 import FeatureIcon from './react/FeatureIcon.tsx';
 const items = [
   ['Animated by default', 'Every icon is a Lottie animation. Choose a mode and it plays, with no timeline code.', 'play', '#2f7cf6'],
-  ['Works offline', 'All 946 icons are bundled in the package. Nothing is downloaded, and there are no keys or CDNs.', 'shield-tick', '#2fb463'],
+  ['Works offline', 'All 946 icons are bundled. After install, nothing is fetched from an icon API, and there are no keys.', 'shield-tick', '#2fb463'],
   ['Recolors in code', 'Pass one color and every solid fill and stroke follows it. Leave it out to match your theme.', 'brush', '#f08a1c'],
   ['Four playback modes', 'Static, loop, click and hover use the same names on every platform.', 'mouse', '#a55bf0'],
   ['Searches locally', 'Find icons by name with the same matching rules in the CLI and in your app.', 'search-normal', '#2f7cf6'],
-  ['Imports one at a time', 'In React, import a single icon by path so your bundle only carries what you use.', 'tree', '#2fb463'],
+  ['Imports one at a time', 'In React, import a single icon by path so your bundle only carries what you use. The CDN ESM build lazy-loads one chunk per icon.', 'tree', '#2fb463'],
   ['Follows your theme', 'The default color is your current text color, so icons match light and dark mode.', 'sun', '#f08a1c'],
   ['Triggers from anywhere', 'Start an icon from a different button with bindId in React or IconTrigger in Kotlin and Flutter.', 'flash', '#ee4b55'],
 ];
@@ -15,7 +15,7 @@ const items = [
   <div class="wrap">
     <div class="head">
       <h2>What you get</h2>
-      <p>The same behavior on web, Android and Flutter, from one icon set.</p>
+      <p>The same behavior in React, Compose, Flutter and plain HTML, from one icon set.</p>
     </div>
     <div class="cards">
       {items.map(([t, d, id, c]) => (

@@ -2,11 +2,11 @@ import { qa } from './faq';
 import { links } from './links';
 
 export const SITE = 'https://icontree.cosmoscope.workers.dev';
-export const title = 'IconTree: Animated Icons for React, Kotlin and Flutter';
+export const title = 'IconTree: Animated Icons for React, Kotlin, Flutter and the Browser';
 export const description =
-  'IconTree is an offline library of 946 animated Lottie icons (651 also in duotone) for React, Kotlin (Jetpack Compose) and Flutter. Recolor in code, hover and click modes, search.';
+  'IconTree is an offline library of 946 animated Lottie icons (651 also in duotone) for React, Kotlin (Jetpack Compose), Flutter and the browser. Install from npm, JitPack or pub.dev, or load the UMD/ESM build from a CDN with no bundler. Recolor in code, hover and click modes, search.';
 export const keywords =
-  'IconTree, Icon Tree, icon-tree-animate, animated icons, Lottie icons, animated icon library, React animated icons, Jetpack Compose icons, Flutter animated icons, offline icons, recolorable icons';
+  'IconTree, Icon Tree, icon-tree-animate, animated icons, Lottie icons, animated icon library, React animated icons, Jetpack Compose icons, Flutter animated icons, browser icons, CDN icons, UMD icons, ESM icons, no bundler icons, offline icons, recolorable icons';
 
 const author = { '@type': 'Person', name: 'Hasibul Hasan', url: links.github };
 
@@ -38,7 +38,7 @@ export const jsonLd = {
       license: 'https://opensource.org/licenses/MIT',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      programmingLanguage: ['TypeScript', 'Kotlin', 'Dart'],
+      programmingLanguage: ['TypeScript', 'JavaScript', 'Kotlin', 'Dart'],
       downloadUrl: links.npm,
       codeRepository: links.kotlin,
       author,

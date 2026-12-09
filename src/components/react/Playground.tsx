@@ -2,27 +2,32 @@ import './react-global';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from 'icon-tree-animate';
 import type { IconId, DuotoneIconId } from 'icon-tree-animate';
+import { cdn } from '../../lib/links';
 import ids from '../../data/icons.json';
 import duoIds from '../../data/duotone-icons.json';
 
 type Mode = 'static' | 'loop' | 'onClick' | 'hover';
-type Lang = 'react' | 'kotlin' | 'flutter';
+type Lang = 'react' | 'kotlin' | 'flutter' | 'browser';
 type Style = 'outline' | 'duotone';
 
 const MODES: [Mode, string][] = [['hover', 'Hover'], ['loop', 'Loop'], ['onClick', 'Click'], ['static', 'Static']];
 const SWATCHES = ['#ee4b55', '#f08a1c', '#2fb463', '#2f7cf6', '#a55bf0'];
 const PAGE = 72;
 
+const LANG_LABEL: Record<Lang, string> = { react: 'React', kotlin: 'Kotlin', flutter: 'Flutter', browser: 'Browser' };
 const kotlinMode = { static: 'Static', loop: 'Loop', onClick: 'OnClick', hover: 'Hover' };
 const flutterMode = { static: 'static', loop: 'loop', onClick: 'onClick', hover: 'hover' };
 
-function snippet(lang: Lang, id: string, color: string | null, mode: Mode, size: number) {
+function snippet(lang: Lang, id: string, color: string | null, mode: Mode, size: number, style: Style) {
   const hex = color?.replace('#', '').toUpperCase();
+  const duo = style === 'duotone';
   if (lang === 'react')
-    return `<Icon\n  id="${id}" size={${size}}${color ? `\n  color="${color}"` : ''}\n  mode="${mode}"\n/>`;
+    return `<Icon\n  id="${id}"${duo ? '\n  type="duotone"' : ''}\n  size={${size}}${color ? `\n  color="${color}"` : ''}\n  mode="${mode}"\n/>`;
   if (lang === 'kotlin')
-    return `Icon(\n  id = "${id}", size = ${size}.dp,${color ? `\n  color = Color(0xFF${hex}),` : ''}\n  mode = IconMode.${kotlinMode[mode]},\n)`;
-  return `TreeIcon(\n  id: '${id}', size: ${size},${color ? `\n  color: Color(0xFF${hex}),` : ''}\n  mode: IconMode.${flutterMode[mode]},\n)`;
+    return `Icon(\n  id = "${id}",${duo ? '\n  type = IconType.Duotone,' : ''}\n  size = ${size}.dp,${color ? `\n  color = Color(0xFF${hex}),` : ''}\n  mode = IconMode.${kotlinMode[mode]},\n)`;
+  if (lang === 'browser')
+    return `import { Icon } from "${cdn.esm}";\n\nReact.createElement(Icon, {\n  id: "${id}",${duo ? '\n  type: "duotone",' : ''}\n  size: ${size},${color ? `\n  color: "${color}",` : ''}\n  mode: "${mode}",\n})`;
+  return `TreeIcon(\n  id: '${id}',${duo ? '\n  type: IconType.duotone,' : ''}\n  size: ${size},${color ? `\n  color: Color(0xFF${hex}),` : ''}\n  mode: IconMode.${flutterMode[mode]},\n)`;
 }
 
 function search(query: string, pool: string[]): string[] {
@@ -31,7 +36,7 @@ function search(query: string, pool: string[]): string[] {
   return pool.filter((id) => terms.some((t) => id.toLowerCase().includes(t)));
 }
 
-const INK = { light: '#1d1b16', dark: '#f0ece3' };
+const INK = { light: '#1a1a1a', dark: '#f2f2f2' };
 
 /** Current site theme; updates when the toggle flips data-theme. */
 function useTheme(): 'light' | 'dark' {
@@ -153,7 +158,7 @@ export default function Playground() {
         <div className="side-id"><code>{selected}</code>
           <button className="copy" type="button" onClick={() => copy('id', selected)}>{copied === 'id' ? 'Copied' : 'Copy ID'}</button></div>
         <div className="tabs" role="tablist">
-          {(['react', 'kotlin', 'flutter'] as Lang[]).map((l) => <button key={l} role="tab" className={`tab${lang === l ? ' on' : ''}`} onClick={() => setLang(l)}>{l === 'react' ? 'React' : l === 'kotlin' ? 'Kotlin' : 'Flutter'}</button>)}
+          {(['react', 'kotlin', 'flutter', 'browser'] as Lang[]).map((l) => <button key={l} role="tab" className={`tab${lang === l ? ' on' : ''}`} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}
         </div>
         <pre className="code"><code>{code}</code></pre>
         <button className="btn btn-primary full" type="button" onClick={() => copy('code', code)}>{copied === 'code' ? 'Copied!' : 'Copy snippet'}</button>

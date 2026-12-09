@@ -2,6 +2,7 @@ import './react-global';
 import { useEffect, useState } from 'react';
 import { Icon } from 'icon-tree-animate';
 import type { IconId, DuotoneIconId } from 'icon-tree-animate';
+import { cdn } from '../../lib/links';
 
 const FEATURED = ['heart', 'home', 'notification', 'folder', 'star', 'crown'];
 const GRID = [
@@ -10,12 +11,15 @@ const GRID = [
   'smileys', 'key', 'clock', 'eye', 'game', 'airplane', 'document', 'sms',
 ];
 const SWATCHES = ['#ee4b55', '#f08a1c', '#2fb463', '#2f7cf6', '#a55bf0'];
-type Lang = 'react' | 'kotlin' | 'flutter';
+type Lang = 'react' | 'kotlin' | 'flutter' | 'browser';
+
+const LANG_LABEL: Record<Lang, string> = { react: 'React', kotlin: 'Kotlin', flutter: 'Flutter', browser: 'Browser' };
 
 const SNIPPETS: Record<Lang, (id: string, hex: string) => string> = {
   react: (id, c) => `<Icon\n  id="${id}" type="duotone"\n  color="${c}" mode="hover"\n/>`,
   kotlin: (id, c) => `Icon(\n  id = "${id}",\n  type = IconType.Duotone,\n  color = Color(0xFF${c.slice(1).toUpperCase()}),\n)`,
   flutter: (id, c) => `TreeIcon(\n  id: '${id}',\n  type: IconType.duotone,\n  color: Color(0xFF${c.slice(1).toUpperCase()}),\n)`,
+  browser: (id, c) => `import { Icon } from "${cdn.esm}";\n\nReact.createElement(Icon, {\n  id: "${id}", type: "duotone",\n  color: "${c}", mode: "hover"\n})`,
 };
 
 function useTheme(): 'light' | 'dark' {
@@ -51,7 +55,7 @@ export default function DuotoneShowcase({ total, outlineTotal }: { total: number
 
   return (
     <div className="duo">
-      <div className="duo-stage" style={{ ['--duo' as string]: color }}>
+      <div className="duo-stage">
         <div className="duo-compare">
           <figure className="duo-pair">
             <div className="duo-art"><Icon key={'o' + sel + color} id={sel as IconId} size={132} color={color} mode="loop" className="ti" /></div>
@@ -65,7 +69,7 @@ export default function DuotoneShowcase({ total, outlineTotal }: { total: number
         <div className="duo-pick" role="group" aria-label="Pick an icon">
           {FEATURED.map((id) => (
             <button key={id} type="button" className={`duo-chip${sel === id ? ' on' : ''}`} onClick={() => setSel(id)} title={id} aria-label={id}>
-              <Icon key={id + color + theme} id={id as DuotoneIconId} type="duotone" size={28} color={sel === id ? color : theme === 'dark' ? '#f0ece3' : '#1d1b16'} mode="static" className="ti" />
+              <Icon key={id + color + theme} id={id as DuotoneIconId} type="duotone" size={28} color={sel === id ? color : theme === 'dark' ? '#f2f2f2' : '#1a1a1a'} mode="static" className="ti" />
             </button>
           ))}
         </div>
@@ -82,7 +86,7 @@ export default function DuotoneShowcase({ total, outlineTotal }: { total: number
         </div>
         <p>Each duotone icon keeps its crisp outline and adds a soft fill under closed shapes, all in your one color. Animations, modes and recoloring are identical to the {outlineTotal} outline icons.</p>
         <div className="tabs" role="tablist">
-          {(['react', 'kotlin', 'flutter'] as Lang[]).map((l) => <button key={l} role="tab" className={`tab${lang === l ? ' on' : ''}`} onClick={() => setLang(l)}>{l === 'react' ? 'React' : l === 'kotlin' ? 'Kotlin' : 'Flutter'}</button>)}
+          {(['react', 'kotlin', 'flutter', 'browser'] as Lang[]).map((l) => <button key={l} role="tab" className={`tab${lang === l ? ' on' : ''}`} onClick={() => setLang(l)}>{LANG_LABEL[l]}</button>)}
         </div>
         <pre className="code"><code>{code}</code></pre>
         <div className="cta-row">

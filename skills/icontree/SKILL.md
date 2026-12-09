@@ -1,6 +1,6 @@
 ---
 name: icontree
-description: Add animated, recolorable Lottie icons to an app with IconTree (npm package icon-tree-animate, Kotlin/Jetpack Compose library IconTreeKotlin, Flutter package icon_tree_animate). Use this whenever the user wants animated icons, Lottie icons, hover or click icon animations, icons that recolor at runtime or follow the theme, offline icon sets, or mentions IconTree, icon-tree-animate, TreeIcon or icontree, in React, Next.js, Astro, Vite, Android Compose or Flutter, even if they never name the library. Covers both styles: outline (946 icons) and duotone (651 icons, `type="duotone"`). Also use it to look up valid icon IDs and to fix IconTree problems such as icons that stay small, icons stuck in the wrong theme color, or a duotone icon that renders blank.
+description: Add animated, recolorable Lottie icons to an app with IconTree (npm package icon-tree-animate, Kotlin/Jetpack Compose library IconTreeKotlin, Flutter package icon_tree_animate). Use this whenever the user wants animated icons, Lottie icons, hover or click icon animations, icons that recolor at runtime or follow the theme, offline icon sets, or mentions IconTree, icon-tree-animate, TreeIcon or icontree, in React, Next.js, Astro, Vite, Android Compose or Flutter, or in a plain HTML page that loads React from a CDN, even if they never name the library. Covers both styles: outline (946 icons) and duotone (651 icons, `type="duotone"`), and the React browser build for script-tag and ES-module CDN use. Also use it to look up valid icon IDs and to fix IconTree problems such as icons that stay small, icons stuck in the wrong theme color, or a duotone icon that renders blank.
 ---
 
 # IconTree
@@ -9,9 +9,11 @@ IconTree is one set of 946 animated Lottie icons, 651 of which also come in a du
 
 | Platform | Package | Install |
 |---|---|---|
-| React | `icon-tree-animate` (npm) | `npm install icon-tree-animate` (0.3.0 or newer for duotone) |
+| React | `icon-tree-animate` (npm, or the browser build on jsDelivr/cdnjs) | `npm install icon-tree-animate` (0.3.2 or newer for duotone and the browser/CDN build) |
 | Kotlin, Jetpack Compose | IconTreeKotlin (JitPack) | `implementation("com.github.HasibulHasan098:IconTreeKotlin:1.1.0")` plus `maven("https://jitpack.io")` |
 | Flutter | `icon_tree_animate` (pub.dev) | `flutter pub add icon_tree_animate` (1.1.0 or newer for duotone) |
+
+React works with or without a bundler. Bundled apps import the package; a plain HTML page loads React, ReactDOM and the browser build from a CDN and uses `window.IconTreeAnimate` (UMD) or imports the ESM entry. React is never bundled. See `references/react.md`.
 
 ## Workflow
 
@@ -49,7 +51,7 @@ Every icon is available as an **outline** (the default). 651 of them are also av
 - **Blank icon.** The ID does not exist (or, with `type="duotone"`, is not one of the 651 duotone IDs). Verify it with `--check`. IDs are case sensitive and use hyphens (`arrow-right`, not `arrowRight`).
 - **Flutter widget name.** It is `TreeIcon`, not `Icon`, to avoid clashing with Flutter's own `Icon`. The static mode is `IconMode.static`.
 - **Kotlin color.** `Color.Unspecified` (the default) follows `LocalContentColor`; pass a real `Color` to override.
-- **Bundle size.** Kotlin and Flutter bundle all 946 outline and 651 duotone icons. In React, use per-icon imports when the icon is known at build time; use the generic `Icon` with `id` only when the ID is chosen at runtime, because it includes the whole registry.
+- **Bundle size.** Kotlin and Flutter bundle all 946 outline and 651 duotone icons. In React, use per-icon imports when the icon is known at build time; use the generic `Icon` with `id` only when the ID is chosen at runtime, because it includes the whole registry. The CDN ESM build lazy-loads one chunk per icon, so a page downloads only the icons it renders.
 
 ## Output
 

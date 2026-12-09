@@ -1,15 +1,15 @@
-/* PLAINspoken: capsule geometry, flat surfaces, system type, muted creamy neutrals. */
+/* PLAINspoken: capsule geometry, flat surfaces, system type, #FFFFFF background with #F7F7F7 off-color surfaces. */
 :root {
-  --bg: #faf7f0; --surface: #f2eee4; --surface2: #e8e3d6;
-  --text: #1d1b16; --muted: #6b665a; --divider: #dcd6c7;
-  --accent: #0a5fd6; --accent-tint: #e1e9f8; --on-accent: #ffffff;
+  --bg: #ffffff; --surface: #f7f7f7; --surface2: #ececec;
+  --text: #1a1a1a; --muted: #6b6b6b; --divider: #ececec;
+  --accent: #0a5fd6; --accent-tint: #e8f1ff; --on-accent: #ffffff;
   --blue: #2f7cf6; --green: #2fb463; --orange: #f08a1c; --purple: #a55bf0; --red: #ee4b55;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 [data-theme="dark"] {
-  --bg: #151412; --surface: #1f1d1a; --surface2: #2b2824;
-  --text: #f0ece3; --muted: #a39d90; --divider: #34312c;
-  --accent: #6aa3ff; --accent-tint: #24303f; --on-accent: #ffffff;
+  --bg: #0f0f0f; --surface: #1c1c1c; --surface2: #262626;
+  --text: #f2f2f2; --muted: #a1a1a1; --divider: #2e2e2e;
+  --accent: #6aa3ff; --accent-tint: #1b2a3d; --on-accent: #ffffff;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
@@ -200,7 +200,6 @@ details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .duo > * { min-width: 0; }
 .duo-stage, .duo-info, .duo-grid { background: var(--bg); border-radius: 22px; corner-shape: superellipse(1.5); }
 .duo-stage { padding: 20px; display: grid; gap: 16px; justify-items: center; align-content: start; position: relative; overflow: hidden; }
-.duo-stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--duo) 16%, transparent), transparent 62%); pointer-events: none; transition: background .2s; }
 .duo-stage > * { position: relative; }
 .duo-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .duo-pair { margin: 0; display: grid; justify-items: center; gap: 8px; padding: 18px 8px 12px; border-radius: 22px; corner-shape: superellipse(1.5); background: var(--surface); }

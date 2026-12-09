@@ -1,5 +1,5 @@
 ---
-import { links, installs } from '../lib/links';
+import { links, installs, cdn } from '../lib/links';
 const react = `import Icon from "icon-tree-animate";
 
 <Icon id="heart" size={24}
@@ -14,25 +14,37 @@ const flutter = `TreeIcon(
   color: Color(0xFFE5484D),
   mode: IconMode.onClick,
 )`;
+const browser = `<!-- React and ReactDOM first -->
+<script src="${cdn.umd}"></script>
+<script>
+  const { Icon } = IconTreeAnimate;
+  ReactDOM.createRoot(document.getElementById("app")).render(
+    React.createElement(Icon, {
+      id: "heart", size: 24,
+      color: "#e5484d", mode: "onClick"
+    })
+  );
+</script>`;
 const cards = [
   { name: 'React', tag: 'npm', install: installs.react, code: react, link: links.npm, cta: 'View on npm', note: 'React 18 and later, ESM and CommonJS, TypeScript types and per-icon imports.' },
   { name: 'Kotlin', tag: 'Jetpack Compose', install: installs.kotlin, code: kotlin, link: links.kotlin, cta: 'View on GitHub', note: 'Android API 24 and later, hardware rendered, installed from JitPack.' },
   { name: 'Flutter', tag: 'pub.dev', install: installs.flutter, code: flutter, link: links.flutter, cta: 'View on pub.dev', note: 'Android, iOS, web and desktop from one codebase.' },
+  { name: 'Browser', tag: 'CDN, no bundler', install: cdn.umd, code: browser, link: links.cdn, cta: 'View the CDN build', note: 'UMD for one script tag, or ESM with per-icon chunks. React stays a global and is never bundled, and there is no build step.' },
 ];
 const rows = [
-  ['Component', '<Icon />', 'Icon()', 'TreeIcon()'],
-  ['Color', 'color="#hex"', 'color = Color()', 'color: Color()'],
-  ['Modes', '"loop", "hover"', 'IconMode.Loop', 'IconMode.loop'],
-  ['External trigger', 'bindId', 'IconTrigger', 'IconTrigger'],
-  ['Search', 'npx icontree search', 'IconTree.search()', 'IconTree.search()'],
-  ['Recolor JSON', 'recolorLottie()', 'recolorLottie()', 'recolorLottie()'],
+  ['Component', '<Icon />', 'Icon()', 'TreeIcon()', '<Icon />'],
+  ['Color', 'color="#hex"', 'color = Color()', 'color: Color()', 'color="#hex"'],
+  ['Modes', '"loop", "hover"', 'IconMode.Loop', 'IconMode.loop', '"loop", "hover"'],
+  ['External trigger', 'bindId', 'IconTrigger', 'IconTrigger', 'bindId'],
+  ['Search', 'npx icontree search', 'IconTree.search()', 'IconTree.search()', 'npx icontree search'],
+  ['Recolor JSON', 'recolorLottie()', 'recolorLottie()', 'recolorLottie()', 'recolorLottie()'],
 ];
 ---
 <section class="section" id="platforms">
   <div class="wrap">
     <div class="head">
-      <h2>One icon set, three integrations</h2>
-      <p>The same 946 icons with the same props and behavior. There is no REST API: the icons live inside your app.</p>
+      <h2>One icon set, four integrations</h2>
+      <p>The same 946 icons with the same props and behavior on React, Compose, Flutter and plain HTML. There is no REST API: the icons live inside your app or come from one CDN file.</p>
     </div>
     <div class="plat-list">
       {cards.map((c) => (
@@ -50,8 +62,8 @@ const rows = [
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th></th><th>React</th><th>Kotlin</th><th>Flutter</th></tr></thead>
-        <tbody>{rows.map(([a, b, c, d]) => <tr><th scope="row">{a}</th><td><code>{b}</code></td><td><code>{c}</code></td><td><code>{d}</code></td></tr>)}</tbody>
+        <thead><tr><th></th><th>React</th><th>Kotlin</th><th>Flutter</th><th>Browser</th></tr></thead>
+        <tbody>{rows.map(([a, b, c, d, e]) => <tr><th scope="row">{a}</th><td><code>{b}</code></td><td><code>{c}</code></td><td><code>{d}</code></td><td><code>{e}</code></td></tr>)}</tbody>
       </table>
     </div>
   </div>
